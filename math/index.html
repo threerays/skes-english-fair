@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>三光分數遊樂園</title>
+<meta name="description" content="三光寶貝帶你複習三上數學第 9 單元分數：摩天輪、點心攤、雲霄飛車、大力士、糊塗鬼屋和煙火總複習。">
+<meta property="og:title" content="三光分數遊樂園">
+<meta property="og:description" content="三上數學第 9 單元期末複習">
+<link rel="icon" type="image/png" href="skes.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
+<style>
+/* 天空藍、草地綠、寶貝的紅和深藍，黃色當重點 */
+:root{--ink:#17204a;--red:#c9301f;--blue:#1f4fa8;--sun:#ffd63d;--sky:#8ddbee;--grass:#86d06f;--paper:#fffaf0;--f:Huninn,"PingFang TC","Microsoft JhengHei","Noto Sans TC","Noto Sans CJK TC",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--sky);color:var(--ink);font:18px/1.5 var(--f);color-scheme:light;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,p{margin:0}h1,h2{line-height:1.15;text-wrap:balance}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:3px solid var(--ink);border-radius:14px;background:#fff;min-height:48px;padding:6px 14px;touch-action:manipulation}
+button:focus-visible,input:focus-visible,.pc:focus-visible{outline:4px solid #7a3fd0;outline-offset:2px}
+.big{background:var(--sun);font-size:21px;font-weight:700;box-shadow:0 5px 0 var(--ink);padding:8px 24px}
+.big:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.08;margin:0 .15em;font-weight:700}
+.fr .n{color:var(--red);border-bottom:.1em solid var(--ink);padding:0 .22em .04em}.fr .d{color:var(--blue);padding:.04em .22em 0}
+.rd{color:var(--red)}.bl{color:var(--blue)}em{font-style:normal;color:var(--red);font-weight:700}
+.art{display:block;width:100%;height:100%;max-width:100%}
+.pc .f{fill:#fff;stroke:var(--ink);stroke-width:3}.pc.on .f{fill:#e8503f}.tap .pc{cursor:pointer}.tap .pc:not(.on):hover .f{fill:#ffe9e2}
+.ol{fill:none;stroke:var(--ink);stroke-width:5}.tx{font:700 17px var(--f);fill:var(--ink);text-anchor:middle}
+.ic{width:26px;height:26px;display:block}
+.star{width:22px;height:22px;fill:#fff;stroke:var(--ink);stroke-width:2;stroke-linejoin:round}.star.on{fill:var(--sun)}
+.mv{position:relative;display:block}.mv img{display:block;width:100%;height:auto}
+.hat{position:absolute;left:24%;top:-13%;width:54%;overflow:visible}.h-witch,.h-chef,.h-crown{top:-17%}.h-band{top:-1%;left:18%;width:62%}
+.yay{animation:hop .5s 2}.oops{animation:shk .4s}
+@keyframes hop{40%{transform:translateY(-14px) rotate(4deg)}}@keyframes shk{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+@keyframes turn{to{transform:rotate(360deg)}}@keyframes wave{50%{transform:rotate(3deg)}}@keyframes drift{50%{transform:translateX(26px)}}
+#cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
+#app{min-height:100%;display:flex;flex-direction:column}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* 地圖 */
+.gate{position:relative;overflow:hidden;padding:18px max(16px,calc(50vw - 520px)) 0;display:grid;grid-template-columns:minmax(0,1fr) clamp(104px,28vw,170px);align-items:end;column-gap:10px}
+.gate .cl{position:absolute;inset:0;width:100%;height:100%}.gate .cl g{animation:drift 14s ease-in-out infinite}
+.gate>*{position:relative}.sign{align-self:center;padding-bottom:20px}
+.sign h1{font-size:clamp(34px,9.4vw,68px);letter-spacing:.02em}
+.sign .sub{font-size:clamp(15px,4vw,20px);margin-top:4px}
+.say{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:9px 14px;margin-top:12px;position:relative;max-width:30em}
+.say::after{content:"";position:absolute;right:-13px;top:50%;width:20px;height:20px;background:#fff;border:solid var(--ink);border-width:3px 3px 0 0;transform:translateY(-50%) rotate(45deg)}
+.gate .mv{transform-origin:50% 100%;animation:wave 2.6s ease-in-out infinite;margin:clamp(26px,7vw,48px) 0 -6px}
+.land{flex:1;background:var(--grass);border-top:5px solid var(--ink);padding:18px max(12px,calc(50vw - 520px)) 28px}
+.plots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:640px){.plots{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}
+.plot{padding:8px 6px 10px;border-radius:22px;background:#a9e192;display:flex;flex-direction:column;align-items:center;box-shadow:0 5px 0 var(--ink);transition:transform .15s}
+.plot:hover{transform:translateY(-3px)}.plot:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
+.plot>svg{width:100%;max-width:210px;overflow:visible}.plot[data-r=coaster]{background:#ffb8a8}.plot[data-r=snack]{background:#bfeaf6}.plot[data-r=tower]{background:#ffe588}.plot[data-r=ghost]{background:#cdbdf2}.plot[data-r=final]{background:#5468b8;color:#fff}
+.plot b{font-size:20px;line-height:1.2;margin-top:4px}.plot small{font-size:14px;line-height:1.3}.plot .sts{display:flex;height:24px;margin-top:3px;align-items:center;font-size:16px;font-weight:700}
+.slow{transform-origin:80px 60px;animation:turn 26s linear infinite}
+.tkb{display:flex;gap:12px;justify-content:center;align-items:center;margin-top:20px;flex-wrap:wrap}
+.note{font-size:14px;text-align:center;margin-top:14px}
+/* 玩遊戲 */
+.top{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--ink);color:#fff}
+.top button{background:transparent;border-color:#fff;min-width:48px;padding:4px 9px;color:#fff}.top h2{font-size:20px}.dots{display:flex;gap:5px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+.dots i{width:13px;height:13px;border-radius:50%;border:2px solid #fff}.dots .y{background:var(--sun)}.dots .x{background:#e8503f}.dots .n{background:#fff;transform:scale(1.25)}
+.play{flex:1;display:flex;flex-direction:column;width:100%;max-width:760px;margin:0 auto;padding:12px 12px 0;gap:10px}
+.card{background:var(--paper);border:3px solid var(--ink);border-radius:22px;padding:14px;display:flex;flex-direction:column;gap:12px;align-items:center}
+.card.in{animation:pop .3s}@keyframes pop{from{transform:scale(.96);opacity:.4}}
+.q{font-size:21px;line-height:1.55;text-align:center;font-weight:700;text-wrap:balance}
+.fig{width:100%;display:flex;justify-content:center;align-items:flex-end}
+.fig>.art{aspect-ratio:var(--w)/var(--h);width:min(100%,calc(var(--mh,36vh)*var(--w)/var(--h)));height:auto;min-width:min(100%,230px)}
+.fig .pap{--mh:150px;min-width:0}.v-final .fig>.art,.v-ghost .fig>.art{min-width:min(100%,170px)}.v-final .fig{--mh:22vh}.tight .fig{--mh:22vh}.tight .ops{gap:7px}.tight .ops.c1 button{min-height:52px}.v-final .tw .art{height:min(23vh,190px)}.fig .cst,.fig .rib,.fig .trk{--mh:230px}
+.cst{overflow:visible}.spin{transform-box:view-box;transform-origin:130px 118px}.go .spin{animation:turn 1.6s ease-in-out}
+.ops{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:100%}.ops button{font-size:22px;font-weight:700;padding:8px 4px;min-height:70px}
+.ops.c1{grid-template-columns:1fr}.ops.c1 button{min-height:58px;font-size:20px}.ops.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.ops.pics button{padding:6px}
+@media(max-width:520px){.ops:not(.c1,.c3){grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ops .y,.cards .y{background:#bdeeb0;box-shadow:0 0 0 3px #2c7a2a}.ops .x{background:#f3d3cd;opacity:.6}button:disabled{cursor:default}
+.row{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap}
+.mk{display:flex;gap:16px;align-items:center;justify-content:center;font-size:26px;font-weight:700}
+.dial{display:grid;grid-template-columns:52px 72px 52px;align-items:center;text-align:center;gap:5px 8px}.dial b{font-size:38px;line-height:1.2}.dial .ln{grid-column:2;height:5px;background:var(--ink);border-radius:3px}.dial button{font-size:26px;padding:0}
+.tws{display:flex;justify-content:center;align-items:flex-end;gap:6px;width:100%}.tw{flex:0 1 150px;text-align:center;font-weight:700}.tw .art{height:min(30vh,240px)}
+.lv,.puck{transition:transform .9s cubic-bezier(.2,.9,.3,1.1)}.lv{transform:scaleY(0);transform-box:fill-box;transform-origin:50% 100%}.show .lv{transform:none}.show .puck{transform:translateY(var(--to))}
+.ring .bell{animation:shk .25s 5;transform-box:fill-box;transform-origin:50% 0}
+.vs{display:flex;align-items:center;justify-content:center;gap:16px;font-size:32px;font-weight:700}.slot{display:grid;place-items:center;width:56px;height:56px;border:3px dashed var(--ink);border-radius:12px}.slot.in{border-style:solid;background:var(--sun)}
+.cards{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.cards button{font-size:25px;min-width:66px;padding:8px 6px;position:relative}.cards button.on{background:var(--sun)}.cards small{position:absolute;top:-12px;right:-9px;background:var(--ink);color:#fff;width:27px;height:27px;border-radius:50%;font-size:16px;line-height:27px}.cards small:empty{display:none}.cards button.used{visibility:hidden}
+.seq{width:100%;max-width:540px}.sts5{display:grid;grid-template-columns:repeat(5,1fr)}.sts5>*{justify-self:center;display:grid;place-items:center;width:min(58px,94%);min-height:72px;background:#fff;border:3px solid var(--ink);border-radius:10px;font-size:23px;padding:2px 0}.sts5 .h{border-style:dashed;background:#fff2b3}.sts5 .f{background:var(--sun)}
+.gsay{display:flex;align-items:center;gap:12px;width:100%}.gh{width:96px;flex:none}.gh .m2{display:none}.happy .gh .m1{display:none}.happy .gh .m2{display:block}.happy .gh{animation:hop .5s 2}
+.gsay p{flex:1;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:10px 14px;font-weight:700;font-size:20px;line-height:1.55}
+.stk{position:sticky;bottom:0}.coach{margin-top:auto;display:flex;align-items:flex-end;gap:8px;padding:6px 0 10px;z-index:2}
+.coach .mv{width:74px;flex:none;margin-top:14px}.bub{flex:1;background:#fff;border:3px solid var(--ink);border-radius:18px 18px 18px 4px;padding:9px 13px;line-height:1.5;align-self:center}.bub .big{display:block;margin:8px 0 4px auto}
+.v-wheel{background:#8ddbee}.v-snack{background:#ffd2dd}.v-coaster{background:#ffb8a8}.v-tower{background:#ffe588}.v-ghost{background:#9c86d6}.v-final{background:#26336f}.v-tick{background:#f2705f}
+.night{width:100%;height:auto;max-height:15vh;display:block;margin:-6px 0 -4px}.bst{transform-box:fill-box;transform-origin:center;animation:bst .6s}@keyframes bst{from{transform:scale(.1)}}
+.tips{width:100%;display:grid;gap:8px;padding:0;margin:0;list-style:none}.tips li{background:#fff;border:3px solid var(--ink);border-radius:14px;padding:8px 14px;line-height:1.6}
+.ib{display:grid;grid-template-columns:90px minmax(0,1fr);gap:14px;align-items:end;width:100%}.ib .mv{margin-top:22px}.ib h2{font-size:30px}.ib .fig{--mh:24vh}.ib .gh{width:110px}
+.res .sts{display:flex;justify-content:center;gap:6px}.res .sts .star{width:62px;height:62px}.res .mv{width:104px;margin-top:26px}.res h2{font-size:30px;text-align:center}
+/* 闖關票 */
+.tick{background:var(--paper);border:3px solid var(--ink);border-radius:18px;overflow:hidden}
+.tick header{background:var(--ink);color:#fff;padding:9px 14px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.tick header h2{font-size:23px}.tick header span{font-size:14px}
+.who{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) 68px;gap:10px;padding:12px 14px 10px;align-items:end}.who label{font-size:14px}.who input{display:block;width:100%;height:46px;border:3px solid var(--ink);border-radius:10px;background:#fff;padding:0 10px;font-size:20px}.who .mv{margin-top:14px}
+.score{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 14px;padding:8px;background:var(--sun);border:3px solid var(--ink);border-radius:14px}.score b{font-size:46px;line-height:1}
+.tl{padding:10px 14px;margin:0;list-style:none}.tl li{display:flex;align-items:center;justify-content:space-between;padding:4px 0;border-bottom:2px dashed #b9bfd6}.tl span:last-child{display:flex}
+.weak{padding:0 14px 12px;line-height:1.5}.weak small{display:block;font-size:14px}
+.toast{color:var(--ink)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<canvas id="cf" aria-hidden="true"></canvas>
+<script src="art.js"></script>
+<script src="questions.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
