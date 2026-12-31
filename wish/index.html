@@ -218,14 +218,15 @@ const pick = a => a[Math.floor(Math.random() * a.length)];
 const calm = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 const KIND = [
-  { n: '健康平安', w: '康', c: '#f0523d', h: '#ff9b6b' },
-  { n: '學習進步', w: '學', c: '#2f8fd8', h: '#8fd6ff' },
-  { n: '心想事成', w: '願', c: '#f7b52c', h: '#ffe88a' },
-  { n: '全家和樂', w: '家', c: '#f57f2a', h: '#ffc27a' },
-  { n: '友情滿滿', w: '友', c: '#ec6fa0', h: '#ffc0d6' },
+  { n: '健康平安', w: '健', c: '#f0523d', h: '#ff9b6b' },
+  { n: '學習進步', w: '進', c: '#2f8fd8', h: '#8fd6ff' },
+  { n: '心想事成', w: '成', c: '#f7b52c', h: '#ffe88a' },
+  { n: '全家和樂', w: '樂', c: '#f57f2a', h: '#ffc27a' },
+  { n: '友情滿滿', w: '滿', c: '#ec6fa0', h: '#ffc0d6' },
   { n: '祝福 302', w: '福', c: '#8a63cf', h: '#d0b5ff' }
 ];
-const lampArt = k => `<path d="M16 24C18 2 82 2 84 24c10 26 6 50-6 74H22C10 74 6 50 16 24z" fill="${KIND[k].c}"/><path d="M22 98C16 84 13 72 13 60c18 16 56 16 74 0 0 12-3 24-9 38z" fill="${KIND[k].h}"/><path d="M16 24C18 2 82 2 84 24c10 26 6 50-6 74H22C10 74 6 50 16 24z" fill="none" stroke="#14204d" stroke-width="5" stroke-linejoin="round"/><path d="M42 98c-3 10 4 16 8 20 4-4 11-10 8-20z" fill="#ffd93d" stroke="#14204d" stroke-width="4" stroke-linejoin="round"/><circle cx="50" cy="48" r="23" fill="#fff"/><text x="50" y="59" text-anchor="middle" font-size="31" fill="#14204d" font-family="Huninn,PingFang TC,sans-serif">${KIND[k].w}</text>`;
+const lampArt = k => `<path d="M16 24C18 2 82 2 84 24c10 26 6 50-6 74H22C10 74 6 50 16 24z" fill="url(#glow${k})"/><path d="M22 98C16 84 13 72 13 60c18 16 56 16 74 0 0 12-3 24-9 38z" fill="${KIND[k].h}" opacity=".55"/><path d="M16 24C18 2 82 2 84 24c10 26 6 50-6 74H22C10 74 6 50 16 24z" fill="none" stroke="#14204d" stroke-width="5" stroke-linejoin="round"/><path d="M42 98c-3 10 4 16 8 20 4-4 11-10 8-20z" fill="#ffd93d" stroke="#14204d" stroke-width="4" stroke-linejoin="round"/><text x="50" y="65" text-anchor="middle" font-size="44" fill="#14204d" font-family="Huninn,PingFang TC,sans-serif">${KIND[k].w}</text>`;
+document.body.insertAdjacentHTML('afterbegin', '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>' + KIND.map((k, i) => `<radialGradient id="glow${i}" cx=".5" cy=".55" r=".62"><stop offset="0" stop-color="#fff3c4"/><stop offset=".45" stop-color="${k.h}"/><stop offset="1" stop-color="${k.c}"/></radialGradient>`).join('') + '</defs></svg>');
 const lampSvg = k => `<svg viewBox="0 0 100 122" aria-hidden="true">${lampArt(k)}</svg>`;
 
 /* 三光寶貝：本人不改圖，只換手上的道具和帽子 */
@@ -292,7 +293,7 @@ addEventListener('keydown', e => {
 
 /* ---------- 寫願望 ---------- */
 $('#kinds').innerHTML = KIND.map((k, i) => `<label><input type="radio" name="k" id="k${i}" value="${i}"${i ? '' : ' checked'}><span>${lampSvg(i)}${k.n}</span></label>`).join('');
-const WTIP = ['紅色「康」燈：祝全家少感冒、睡得飽。', '藍色「學」燈：想學會什麼？寫下來最有力量。', '黃色「願」燈：偷偷放在心裡的願望，也可以寫。', '橘色「家」燈：想和家人一起做什麼呢？', '粉紅「友」燈：寫給好朋友，或想認識的新朋友。', '紫色「福」燈：寫一句話，送給 302 全班。'];
+const WTIP = ['紅色「健」燈：祝全家少感冒、睡得飽。', '藍色「進」燈：想學會什麼？寫下來最有力量。', '黃色「成」燈：偷偷放在心裡的願望，也可以寫。', '橘色「樂」燈：想和家人一起做什麼呢？', '粉紅「滿」燈：寫給好朋友，或想認識的新朋友。', '紫色「福」燈：寫一句話，送給 302 全班。'];
 const draft = () => store.set('draft', { n: $('#fName').value, w: $('#fWish').value });
 const left = () => $('#left').textContent = `還可以寫 ${50 - $('#fWish').value.length} 個字`;
 { const d = store.get('draft', {}); $('#fName').value = d.n || ''; $('#fWish').value = d.w || ''; left(); }
@@ -323,13 +324,13 @@ function paint(l) {
   g.textAlign = 'center'; g.fillStyle = '#fff'; g.font = '64px ' + FONT; g.fillText('2027 新年快樂', 540, 108);
   // 天燈
   const body = new Path2D('M16 24C18 2 82 2 84 24c10 26 6 50-6 74H22C10 74 6 50 16 24z'), low = new Path2D('M22 98C16 84 13 72 13 60c18 16 56 16 74 0 0 12-3 24-9 38z'), fire = new Path2D('M42 98c-3 10 4 16 8 20 4-4 11-10 8-20z');
-  g.save(); g.translate(100, 100); g.scale(8.8, 8.8); g.lineJoin = 'round'; g.strokeStyle = '#14204d'; g.fillStyle = k.c; g.fill(body); g.fillStyle = k.h; g.fill(low); g.lineWidth = 1.4; g.stroke(body); g.fillStyle = '#ffd93d'; g.fill(fire); g.stroke(fire); g.restore();
-  // 文字紙
-  g.fillStyle = '#fff'; g.beginPath(); const X = 235, Y = 290, W = 610, H = 540, R = 46; g.moveTo(X + R, Y); g.arcTo(X + W, Y, X + W, Y + H, R); g.arcTo(X + W, Y + H, X, Y + H, R); g.arcTo(X, Y + H, X, Y, R); g.arcTo(X, Y, X + W, Y, R); g.fill();
-  g.fillStyle = '#b32819'; g.font = '40px ' + FONT; g.fillText(k.n, 540, 362);
-  g.fillStyle = '#14204d'; let z = 62, ls; do { g.font = z + 'px ' + FONT; ls = wrap(g, l.w, W - 80); z -= 4; } while (ls.length * (z + 4) * 1.42 > 340 && z > 34);
-  const lh = (z + 4) * 1.42, y0 = 562 - (ls.length - 1) * lh / 2 + 18; ls.forEach((t, i) => g.fillText(t, 540, y0 + i * lh));
-  g.fillStyle = '#4a5480'; g.font = '42px ' + FONT; g.fillText(l.n, 540, 798);
+  g.save(); g.translate(100, 100); g.scale(8.8, 8.8); g.lineJoin = 'round'; g.strokeStyle = '#14204d'; const gl = g.createRadialGradient(50, 50, 6, 50, 50, 58); gl.addColorStop(0, '#fff3c4'); gl.addColorStop(.5, k.h); gl.addColorStop(1, k.c); g.fillStyle = gl; g.fill(body); g.globalAlpha = .4; g.fillStyle = k.h; g.fill(low); g.globalAlpha = 1; g.lineWidth = 1.4; g.stroke(body); g.fillStyle = '#ffd93d'; g.fill(fire); g.stroke(fire); g.restore();
+  // 字直接寫在天燈上
+  const W = 540; g.fillStyle = '#14204d'; g.font = '44px ' + FONT; g.fillText(k.n, 540, 318);
+  let z = 72, ls; do { g.font = z + 'px ' + FONT; ls = wrap(g, l.w, W); z -= 4; } while (ls.length * (z + 4) * 1.4 > 390 && z > 34);
+  if (ls.length > 1 && Array.from(ls[ls.length - 1]).length < 3) for (let w = W - 20; w > 240; w -= 20) { const t = wrap(g, l.w, w); if (t.length > ls.length) break; ls = t; } // 最後一行不要只剩一兩個字
+  const lh = (z + 4) * 1.4, y0 = 560 - (ls.length - 1) * lh / 2 + 22; ls.forEach((t, i) => g.fillText(t, 540, y0 + i * lh));
+  g.font = '46px ' + FONT; g.fillText(l.n, 540, 838);
   if (img.complete && img.naturalWidth) g.drawImage(img, 90, 960, 208, 361);
   g.fillStyle = '#fff'; g.textAlign = 'left'; g.font = '38px ' + FONT; g.fillText('三年二班 願望天燈', 340, 1312);
   return c;
@@ -373,7 +374,7 @@ $('#goWall').onclick = () => { const u = $('#rows'); u.textContent = '';
 
 /* ---------- 流星 ---------- */
 const LUCK = ['新的一年，考試的題目剛好都會！', '三光開泰，好運連連來！', '2027 年，早餐都是你愛吃的。', '會有一位好朋友，陪你一起笑到肚子痛。', '找不到的東西，明天就會出現。', '運動會跑得比去年更快！', '全家人都少感冒，天天有精神。', '出門遇到的紅綠燈，常常是綠燈。', '你的努力，老師和爸媽都看見了。', '會讀到一本捨不得放下的好書。', '今年會學會一件很酷的新本領。', '抱一下身邊的家人，好運加倍！'];
-let met = null;
+let met = null, seen = 0;
 function meteor() {
   if (met || opened || !$('#show').hidden || document.hidden) return;
   met = document.createElement('button'); met.id = 'meteor'; met.setAttribute('aria-label', '流星，點它抽好運籤');
@@ -381,9 +382,9 @@ function meteor() {
   if (calm) { met.style.left = '50%'; met.style.top = '110px'; setTimeout(off, 6000); }
   function off() { if (met) { met.remove(); met = null; } }
   met.addEventListener('animationend', off); met.onclick = () => { off(); $('#luckTx').textContent = pick(LUCK); chime(); open('#luck'); };
-  $('#sky').appendChild(met); say('star', '流星來了，快點它！');
+  $('#sky').appendChild(met); if (seen++ % 3 === 0) say('star', '流星來了，快點它！');
 }
-setInterval(meteor, 17000);
+setInterval(meteor, 11000);
 
 /* ---------- 三光寶貝隨時帶路 ---------- */
 let tipI = -1, act = null, prop = '';
@@ -478,7 +479,7 @@ coming = readHash();
 if (coming) { $('#hT').textContent = '有一盞天燈飛來了！'; $('#hTx').textContent = `是「${coming.n}」放的天燈。我是三光寶貝，快讓它飛進你家的天空，再放一盞自己的吧。`; $('#start').textContent = '迎接天燈，播放音樂'; }
 else if (done) $('#hHi').textContent = '新年快樂！', $('#hTx').textContent = '我是三光寶貝。2027 新年快樂！來放一盞天燈，許下新年願望吧。';
 addEventListener('hashchange', () => { const l = readHash(); if (l) { if (opened) { if (opened.id === 'hello') begin(false); else close(); } arrive(l); } });
-function begin(m) { if (opened) opened.hidden = true; opened = null; wake(); if (m) music(true); nextTip(true); if (coming) { const l = coming; coming = null; arrive(l); } setTimeout(meteor, 9000); }
+function begin(m) { if (opened) opened.hidden = true; opened = null; wake(); if (m) music(true); nextTip(true); if (coming) { const l = coming; coming = null; arrive(l); } setTimeout(meteor, 5000); }
 $('#start').onclick = () => begin(true); $('#quiet').onclick = () => begin(false);
 let rz = 0; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => drawLamps(), 200); });
 drawLamps(); say('lamp', '我是三光寶貝，歡迎來放天燈！');
