@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>302 願望天燈</title>
+<meta name="claude:search" content="302 班的 2027 跨年許願網頁。家長和孩子寫下願望，放一盞天燈升上夜空，存成祝福卡或傳到 LINE 群組，再打開別人的天燈送上祝福。畫面是夕陽夜空、校舍與三光寶貝，有跨年倒數、煙火、流星好運籤和背景音樂。">
+<meta property="og:title" content="302 願望天燈｜2027 新年快樂">
+<meta property="og:description" content="三光寶貝陪你放天燈、許願望，再一起倒數迎接 2027！">
+<meta property="og:image" content="https://threerays.github.io/skes-english-fair/wish/og.jpg">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
+<style>
+/* 主角的線條與顏色：粗墨線、白、黃、紅、深藍；天空是跨年夜的晚霞 */
+:root{--ink:#14204d;--sun:#ffd93d;--red:#d8402f;--paper:#fff}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;color-scheme:light;color:var(--ink);background:#143463;font:17px/1.55 Huninn,"PingFang TC","Microsoft JhengHei",sans-serif;overflow:hidden}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:4px solid #7fe3ff;outline-offset:2px}
+.btn{display:inline-block;min-height:48px;padding:10px 18px;border:3px solid var(--ink);border-radius:16px;background:var(--paper);color:var(--ink);text-align:center;text-decoration:none;line-height:1.35;box-shadow:0 4px 0 var(--ink)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.btn.main{background:var(--sun);font-size:21px}.btn.line{background:#06c755;color:#04260f}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#sky{position:fixed;top:0;left:0;right:0;bottom:0;overflow:hidden;background:linear-gradient(#102b57 0,#1f5088 38%,#8d6a9c 60%,#f0827a 76%,#ffb87f 90%)}
+#stars{position:absolute;top:0;left:0;width:100%;height:60%}
+#stars circle{fill:#fff}#stars .tw{animation:tw 3s ease-in-out infinite alternate}
+@keyframes tw{to{opacity:.2}}
+header{position:absolute;top:0;left:0;right:0;padding:14px 16px 0;color:#fff;text-align:center;z-index:3;pointer-events:none}
+header>*{pointer-events:auto}
+h1{margin:0;font-weight:400;font-size:32px;font-size:clamp(28px,7.5vw,46px);line-height:1.1;text-align:left;padding-right:110px}
+#count{margin:10px 0 0;display:flex;align-items:baseline;flex-wrap:wrap;font-size:16px;text-align:left}
+#count b{font-weight:400;font-size:30px;line-height:1;margin:0 4px 0 8px;font-variant-numeric:tabular-nums;color:var(--sun)}
+#count b:first-of-type{margin-left:10px}
+#music{position:absolute;right:14px;top:12px;min-height:44px;padding:6px 12px;font-size:15px;border-radius:14px}
+@media(min-width:800px){header{padding:24px 32px 0}#music{right:32px;top:24px}#count{font-size:18px}#count b{font-size:38px}}
+#lamps{position:absolute;left:0;right:0;top:118px;bottom:300px;z-index:2}
+.lamp{position:absolute;width:112px;margin:-54px 0 0 -56px;color:#fff;text-align:center;font-size:14px;line-height:1.25;animation:bob 5s ease-in-out infinite alternate}
+.lamp::before{content:"";position:absolute;left:-11px;top:-18px;width:134px;height:134px;border-radius:50%;background:radial-gradient(rgba(255,214,120,.5),rgba(255,190,90,0) 66%)}
+.lamp svg{display:block;position:relative;width:64px;height:78px;margin:0 auto 3px}
+.lamp span{position:relative;display:inline-block;max-width:100%;padding:1px 8px;border-radius:9px;background:rgba(16,32,77,.82);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lamp.me span{background:var(--sun);color:var(--ink)}
+.lamp.new{animation:rise 3.4s cubic-bezier(.2,.7,.3,1)}
+@keyframes bob{from{transform:translateY(-5px) rotate(-2deg)}to{transform:translateY(7px) rotate(2deg)}}
+@keyframes rise{from{transform:translateY(70vh) scale(.4)}60%{transform:translateY(8vh) scale(1.5) rotate(4deg)}to{transform:none}}
+#meteor{position:absolute;top:0;left:0;width:150px;height:96px;z-index:4;animation:fall 5s linear forwards}
+#meteor svg{width:100%;height:100%;display:block}
+@keyframes fall{from{transform:translate(105vw,90px)}to{transform:translate(-170px,50vh)}}
+#town{position:absolute;left:0;bottom:0;width:100%;height:270px}
+#stage{position:absolute;left:0;right:0;bottom:0;z-index:5;max-width:760px;margin:0 auto;padding:0 14px 16px}
+#guide{display:flex;align-items:flex-end;margin-bottom:12px}
+#guide .who{flex:none;width:104px;margin:0 2px -14px -4px}
+.pal{display:block;width:100%;height:auto;overflow:visible}
+.prop{transform-origin:255px 178px;animation:wave 1.1s ease-in-out infinite alternate}
+@keyframes wave{from{transform:rotate(-8deg)}to{transform:rotate(9deg)}}
+#say{position:relative;flex:1;margin-bottom:34px;padding:11px 14px;background:#fff;border:3px solid var(--ink);border-radius:18px;text-align:left;line-height:1.45;font-size:17px}
+#say::before{content:"";position:absolute;left:-13px;bottom:22px;width:20px;height:20px;background:#fff;border:solid var(--ink);border-width:0 0 3px 3px;transform:rotate(45deg)}
+#say u{display:block;color:#b32819;text-underline-offset:3px;margin-top:2px}
+#say.pop{animation:pop .35s}
+@keyframes pop{from{transform:scale(.94)}60%{transform:scale(1.03)}}
+#acts{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-gap:12px 10px}
+#acts .main{grid-column:1/-1}
+@media(max-height:640px){#guide .who{width:78px}#lamps{bottom:260px}#say{font-size:16px;padding:8px 12px}}
+@media(min-width:800px){#guide .who{width:150px}#acts{grid-template-columns:2fr 1fr 1fr}#acts .main{grid-column:auto}#town{height:320px;height:max(320px,34vw)}#lamps{top:140px}}
+</style>
+<main id="sky">
+  <svg id="stars" aria-hidden="true"></svg>
+  <header>
+    <h1>302 願望天燈</h1>
+    <p id="count" role="timer" aria-live="off">倒數計時準備中</p>
+    <button id="music" class="btn" aria-pressed="false">音樂：關</button>
+  </header>
+  <svg id="town" viewBox="0 0 800 270" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path d="M0 150c90-60 170-40 250-14s150-60 250-40 180-30 300 30v144H0z" fill="#b65f7e"/>
+    <path d="M0 190c120-46 220-26 330-20s290-40 470 0v100H0z" fill="#5d4a80"/>
+    <g stroke="#14204d" stroke-width="5" stroke-linejoin="round">
+      <path d="M270 270V128h260v142z" fill="#fff"/><path d="M254 130l26-28h240l26 28z" fill="#d8402f"/>
+      <path d="M360 102V64h80v38z" fill="#fff"/><path d="M348 66l52-34 52 34z" fill="#d8402f"/>
+      <circle cx="400" cy="84" r="13" fill="#ffd93d"/><path d="M400 84v-9M400 84l5 3" stroke-width="3"/>
+      <path d="M400 32V4" /><path d="M402 6h28l-7 8 7 8h-28z" fill="#ffd93d" stroke-width="4"/>
+      <path d="M292 148h54v40h-54zM373 148h54v40h-54zM454 148h54v40h-54z" fill="#ffd93d"/>
+      <path d="M90 270v-84h120v84z" fill="#fff"/><path d="M78 188l72-46 72 46z" fill="#2f77b8"/>
+      <path d="M124 206h34v32h-34zM596 214h34v30h-34zM660 214h34v30h-34z" fill="#ffd93d"/>
+    </g>
+    <g stroke="#14204d" stroke-width="5" stroke-linejoin="round"><path d="M574 270v-76h142v76z" fill="none"/><path d="M562 196l24-34h118l24 34z" fill="#ffd93d"/></g>
+    <g fill="#14204d" font-size="34" text-anchor="middle" font-family="Huninn,sans-serif"><text x="319" y="180">3</text><text x="400" y="180">0</text><text x="481" y="180">2</text></g>
+    <path d="M0 236c200-18 600-18 800 0v34H0z" fill="#14204d"/>
+  </svg>
+  <div id="lamps"></div>
+  <div id="stage">
+    <div id="guide">
+      <button class="who" id="who" aria-label="三光寶貝，點一下看下一個提示"></button>
+      <button id="say" aria-live="polite">我是三光寶貝，歡迎來放天燈！</button>
+    </div>
+    <div id="acts">
+      <button class="btn main" id="goWrite">放一盞天燈</button>
+      <button class="btn" id="goWall">看所有天燈</button>
+      <button class="btn" id="goFire">煙火彩排</button>
+    </div>
+  </div>
+</main>
+
+<style>
+.sheet{position:fixed;top:0;left:0;right:0;bottom:0;z-index:20;display:flex;align-items:flex-end;justify-content:center;background:rgba(12,24,60,.66)}
+.sheet>div{position:relative;width:100%;max-width:560px;max-height:92%;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#fff;border:4px solid var(--ink);border-bottom:0;border-radius:26px 26px 0 0;padding:18px 18px 26px;animation:up .3s ease-out}
+@keyframes up{from{transform:translateY(60px)}}
+@media(min-width:620px){.sheet{align-items:center}.sheet>div{border-bottom:4px solid var(--ink);border-radius:26px}}
+.sheet h2{margin:0 60px 10px 0;font-weight:400;font-size:26px;line-height:1.2}
+.x{position:absolute;right:12px;top:12px;width:46px;height:46px;border-radius:50%;background:#e9eefb;font-size:24px;line-height:46px}
+.tip{display:flex;align-items:center;margin:0 0 14px;padding:8px 12px 8px 6px;background:#fff1b8;border-radius:16px;font-size:16px;line-height:1.4}
+.tip svg{flex:none;width:54px;height:46px;margin-right:8px}
+label,legend{display:block;margin:12px 0 5px;padding:0}
+fieldset{border:0;margin:0;padding:0}
+input[type=text],textarea{display:block;width:100%;padding:11px 13px;border:3px solid var(--ink);border-radius:14px;background:#fff;font-size:18px;line-height:1.5}
+textarea{height:112px;resize:none}
+.small{margin:5px 0 0;font-size:14px;color:#4a5480}
+.kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-gap:8px}
+.kinds label{position:relative;margin:0}
+.kinds input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.kinds span{display:block;padding:7px 2px 6px;border:3px solid #cfd6ea;border-radius:14px;text-align:center;font-size:15px;line-height:1.3}
+.kinds svg{display:block;width:34px;height:42px;margin:0 auto 3px}
+.kinds input:checked+span{border-color:var(--ink);background:#fff1b8}
+.kinds input:focus-visible+span{outline:4px solid #35b5dd}
+.wide{display:block;width:100%;margin-top:12px}
+#card{display:block;width:100%;max-width:330px;height:auto;margin:0 auto;border-radius:18px;-webkit-touch-callout:default}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-gap:10px;margin-top:12px}
+#cheers .btn{font-size:16px;padding:9px 8px}
+#drop{display:block;margin:16px auto 0;min-height:44px;padding:0 12px;text-decoration:underline;font-size:15px;color:#4a5480}
+#rows{list-style:none;margin:0;padding:0}
+#rows button{display:flex;align-items:center;width:100%;padding:10px 0;text-align:left;border-bottom:2px solid #dfe5f4}
+#rows svg{flex:none;width:44px;height:54px;margin-right:12px}
+#rows b{display:block;font-weight:400;font-size:15px;color:#4a5480}#rows span{overflow-wrap:anywhere}
+#luck .big{margin:14px 0;font-size:28px;line-height:1.35;text-align:center}
+#luck .pal{width:150px;margin:0 auto}
+#hello{align-items:center;padding:16px;background:rgba(12,24,60,.5)}
+#hello>div{border-bottom:4px solid var(--ink);border-radius:26px;max-width:420px;text-align:center}
+#hello .pal{width:150px;margin:-6px auto 4px}
+#hello h2{margin:0 0 6px;font-size:28px}#hello p{margin:0 0 12px}
+#show{position:fixed;top:0;left:0;right:0;bottom:0;z-index:30;background:rgba(9,18,48,.72)}
+body.night #stage,body.night #lamps,body.night #music{visibility:hidden}
+#show canvas{position:absolute;top:0;left:0;width:100%;height:100%}
+#num{position:absolute;left:0;right:0;top:22%;color:var(--sun);text-align:center;font-size:46vmin;line-height:1;-webkit-text-stroke:2px var(--ink)}
+#num.hit{animation:hit .9s}
+@keyframes hit{from{transform:scale(1.7);opacity:0}35%{transform:scale(1);opacity:1}}
+#yay{position:absolute;left:12px;right:12px;bottom:20px;color:#fff;text-align:center;font-size:24px;line-height:1.35}
+#yay .pal{width:128px;margin:0 auto 8px}
+#yayTx{max-width:520px;margin:0 auto;padding:8px 10px;border-radius:16px;background:#0c183c}
+#yay .btn{font-size:17px;margin-top:12px}
+</style>
+
+<section class="sheet" id="write" role="dialog" aria-modal="true" aria-labelledby="wT" hidden><div>
+  <h2 id="wT" tabindex="-1">寫下願望，放天燈</h2><button class="x" aria-label="關閉">×</button>
+  <p class="tip"><svg data-head></svg><span id="wTip">和孩子一起想，一人說一個願望也很好。</span></p>
+  <form id="form">
+    <label for="fName">這是誰的天燈？</label>
+    <input type="text" id="fName" maxlength="10" autocomplete="off" placeholder="例如：小星星一家">
+    <p class="small">請寫暱稱，不要寫孩子全名、電話或地址。</p>
+    <label for="fWish">2027 年的願望</label>
+    <textarea id="fWish" maxlength="50" placeholder="例如：全家健康，每週一起運動一次。"></textarea>
+    <p class="small" id="left">還可以寫 50 個字</p>
+    <fieldset><legend>選一盞天燈</legend><div class="kinds" id="kinds"></div></fieldset>
+    <p id="err" role="alert" style="color:#b32819;margin:10px 0 0" hidden></p>
+    <button class="btn main wide">放上天空</button>
+  </form>
+</div></section>
+
+<section class="sheet" id="view" role="dialog" aria-modal="true" aria-labelledby="vT" hidden><div>
+  <h2 id="vT" tabindex="-1"></h2><button class="x" aria-label="關閉">×</button>
+  <p class="tip"><svg data-head></svg><span id="vTip"></span></p>
+  <img id="card" alt="" width="1080" height="1350">
+  <div id="mine">
+    <a class="btn line wide" id="toLine" target="_blank" rel="noopener">傳到 LINE 群組</a>
+    <div class="two"><button class="btn" id="save">存祝福卡</button><button class="btn" id="copy">複製文字</button></div>
+    <button id="drop">收回這盞天燈</button>
+  </div>
+  <div id="cheers"></div>
+</div></section>
+
+<section class="sheet" id="wall" role="dialog" aria-modal="true" aria-labelledby="aT" hidden><div>
+  <h2 id="aT" tabindex="-1">我家天空的天燈</h2><button class="x" aria-label="關閉">×</button>
+  <p class="tip"><svg data-head></svg><span>在 LINE 群組點開別人的天燈連結，那盞天燈就會飛進這裡，一直留著。</span></p>
+  <ul id="rows"></ul>
+</div></section>
+
+<section class="sheet" id="luck" role="dialog" aria-modal="true" aria-labelledby="lT" hidden><div>
+  <h2 id="lT" tabindex="-1">接到流星了！</h2><button class="x" aria-label="關閉">×</button>
+  <div data-pal="star"></div><p class="big" id="luckTx"></p>
+  <button class="btn main wide" data-close>收下好運</button>
+</div></section>
+
+<section class="sheet" id="hello" role="dialog" aria-modal="true" aria-labelledby="hT"><div>
+  <div data-pal="lamp"></div>
+  <h2 id="hT" tabindex="-1"><span style="display:inline-block">302 的大小朋友，</span><span style="display:inline-block" id="hHi">晚安！</span></h2>
+  <p id="hTx">我是三光寶貝。今晚陪你放天燈許願，再一起倒數迎接 2027。</p>
+  <button class="btn main wide" id="start">開始，播放音樂</button>
+  <button id="quiet" style="min-height:44px;margin-top:10px;text-decoration:underline">先不要音樂</button>
+</div></section>
+
+<div id="show" hidden><canvas id="cv"></canvas><div id="num" aria-live="assertive"></div>
+  <div id="yay" hidden><div data-pal="flag"></div><div id="yayTx">2027 新年快樂！</div><button class="btn" id="endShow">回到天空</button></div></div>
+<audio id="bgm" src="music.mp3" loop preload="auto"></audio>
+
+<script>
+{
+/* 分享連結要指到家長看得到的正式網址；放在別的網站時會自動改用當時的網址 */
+const SITE = /github\.io$/.test(location.hostname) ? location.href.split(/[?#]/)[0] : 'https://threerays.github.io/skes-english-fair/wish/';
+const NEWYEAR = Date.UTC(2026, 11, 31, 16, 0, 0); // 台灣時間 2027/1/1 00:00
+const $ = s => document.querySelector(s), $$ = s => Array.prototype.slice.call(document.querySelectorAll(s));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const calm = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+const KIND = [
+  { n: '健康平安', w: '康', c: '#f0523d', h: '#ff9b6b' },
+  { n: '學習進步', w: '學', c: '#2f8fd8', h: '#8fd6ff' },
+  { n: '心想事成', w: '願', c: '#f7b52c', h: '#ffe88a' },
+  { n: '全家和樂', w: '家', c: '#f57f2a', h: '#ffc27a' },
+  { n: '友情滿滿', w: '友', c: '#ec6fa0', h: '#ffc0d6' },
+  { n: '祝福 302', w: '福', c: '#8a63cf', h: '#d0b5ff' }
+];
+const lampArt = k => `<path d="M16 24C18 2 82 2 84 24c10 26 6 50-6 74H22C10 74 6 50 16 24z" fill="${KIND[k].c}"/><path d="M22 98C16 84 13 72 13 60c18 16 56 16 74 0 0 12-3 24-9 38z" fill="${KIND[k].h}"/><path d="M16 24C18 2 82 2 84 24c10 26 6 50-6 74H22C10 74 6 50 16 24z" fill="none" stroke="#14204d" stroke-width="5" stroke-linejoin="round"/><path d="M42 98c-3 10 4 16 8 20 4-4 11-10 8-20z" fill="#ffd93d" stroke="#14204d" stroke-width="4" stroke-linejoin="round"/><circle cx="50" cy="48" r="23" fill="#fff"/><text x="50" y="59" text-anchor="middle" font-size="31" fill="#14204d" font-family="Huninn,PingFang TC,sans-serif">${KIND[k].w}</text>`;
+const lampSvg = k => `<svg viewBox="0 0 100 122" aria-hidden="true">${lampArt(k)}</svg>`;
+
+/* 三光寶貝：本人不改圖，只換手上的道具和帽子 */
+const HAT = '<g transform="rotate(-9 120 10)" stroke="#14204d" stroke-width="7" stroke-linejoin="round"><path d="M84 14L122-70l40 84c-22 12-56 12-78 0z" fill="#d8402f"/><path d="M103-26l38-2 11 22-58 2z" fill="#ffd93d" stroke-width="5"/><circle cx="122" cy="-72" r="13" fill="#ffd93d"/></g>';
+const S = 'stroke="#14204d" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"';
+const PROP = {
+  lamp: `<path d="M255 178V120" ${S}/><g transform="translate(212 20) scale(.86)">${lampArt(0)}</g>`,
+  mail: `<g ${S}><path d="M212 96h92v62h-92z" fill="#fff"/><path d="M212 98l46 36 46-36" fill="none"/><path d="M258 158c-18-13-18-28-7-28 5 0 7 4 7 6 0-2 2-6 7-6 11 0 11 15-7 28z" fill="#d8402f" stroke-width="4"/></g>`,
+  heart: `<path d="M257 160c-62-40-54-88-24-88 15 0 24 13 24 20 0-7 9-20 24-20 30 0 38 48-24 88z" fill="#d8402f" ${S}/>`,
+  star: `<g ${S}><path d="M255 180V120" /><path d="M255 48l15 31 34 5-25 24 6 34-30-16-30 16 6-34-25-24 34-5z" fill="#ffd93d"/></g>`,
+  flag: `<g ${S}><path d="M255 190V52"/><path d="M255 54h84l-14 24 14 24h-84z" fill="#d8402f"/></g><text x="292" y="88" text-anchor="middle" font-size="27" fill="#fff" font-family="Huninn,sans-serif">2027</text>`
+};
+const pal = p => `<svg class="pal" viewBox="0 -88 342 560" role="img" aria-label="三光寶貝"><image href="skes.png" xlink:href="skes.png" width="271" height="470"/>${HAT}<g class="prop">${PROP[p]}</g></svg>`;
+$$('[data-pal]').forEach(e => e.innerHTML = pal(e.dataset.pal));
+$$('[data-head]').forEach(e => { e.setAttribute('viewBox', '0 0 271 228'); e.setAttribute('aria-hidden', 'true'); e.innerHTML = '<image href="skes.png" xlink:href="skes.png" width="271" height="470"/>'; });
+
+/* ---------- 資料：每支手機自己記得，靠連結互相傳 ---------- */
+const store = { get(k, d) { try { const v = JSON.parse(localStorage.getItem('w302-' + k)); return v == null ? d : v; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('w302-' + k, JSON.stringify(v)); } catch (e) {} } };
+const HOUSE = [
+  { id: 'skes1', n: '三光寶貝', w: '願 302 的每個小朋友，天天帶著笑容上學。', k: 5 },
+  { id: 'skes2', n: '三光寶貝', w: '願每個家庭 2027 年平安健康，常常一起吃晚餐。', k: 0 }
+];
+let lamps = store.get('lamps', []);
+const keep = () => store.set('lamps', lamps);
+const all = () => lamps.slice().reverse().concat(HOUSE);
+const pack = l => btoa(unescape(encodeURIComponent(JSON.stringify([l.id, l.n, l.w, l.k])))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const unpack = s => { try { const a = JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g, '+').replace(/_/g, '/')))));
+  return /^[a-z0-9]{4,12}$/.test(a[0]) && a[1] && a[2] && KIND[a[3]] ? { id: a[0], n: String(a[1]).slice(0, 10), w: String(a[2]).slice(0, 50), k: a[3] } : null; } catch (e) { return null; } };
+const linkOf = l => SITE + '#w' + pack(l);
+const lineUrl = t => 'https://line.me/R/share?text=' + encodeURIComponent(t);
+
+/* ---------- 天空 ---------- */
+const SLOT_S = [[50, 23], [17, 13], [83, 15], [17, 49], [83, 51], [50, 62], [17, 85], [83, 85]];
+const SLOT_L = [[50, 26], [30, 20], [70, 22], [14, 46], [86, 48], [39, 66], [61, 70], [24, 82], [76, 84], [8, 88], [92, 90]];
+function drawLamps(fresh) {
+  const slots = innerWidth < 700 ? SLOT_S : SLOT_L, box = $('#lamps');
+  const n = box.clientHeight < 230 ? Math.min(5, slots.length) : slots.length;
+  const list = all(); list.sort((a, b) => (b.me ? 1 : 0) - (a.me ? 1 : 0));
+  if (fresh) { const i = list.findIndex(l => l.id === fresh); if (i > 0) list.unshift(list.splice(i, 1)[0]); }
+  box.textContent = '';
+  list.slice(0, n).forEach((l, i) => {
+    const b = document.createElement('button'), s = document.createElement('span');
+    b.className = 'lamp' + (l.me ? ' me' : '') + (l.id === fresh ? ' new' : '');
+    b.style.left = slots[i][0] + '%'; b.style.top = slots[i][1] + '%'; b.style.animationDelay = l.id === fresh ? '0s' : -i * 1.3 + 's';
+    b.innerHTML = lampSvg(l.k); s.textContent = (l.me ? '★ ' : '') + l.n; b.appendChild(s);
+    b.setAttribute('aria-label', (l.me ? '我的願望，' : '') + l.n + '的天燈'); b.onclick = () => openLamp(l);
+    if (l.id === fresh) b.addEventListener('animationend', () => b.classList.remove('new'));
+    box.appendChild(b);
+  });
+}
+{ let h = ''; for (let i = 0; i < 70; i++) h += `<circle cx="${(Math.random() * 100).toFixed(1)}%" cy="${(18 + Math.pow(Math.random(), 1.4) * 82).toFixed(1)}%" r="${(.6 + Math.random() * 1.3).toFixed(1)}"${i % 5 ? '' : ` class="tw" style="animation-delay:-${i / 9}s"`}/>`; $('#stars').innerHTML = h; }
+
+/* ---------- 視窗 ---------- */
+let opened = $('#hello'), back = null;
+function open(id) { if (opened) opened.hidden = true; else back = document.activeElement; opened = $(id); opened.hidden = false; opened.firstElementChild.scrollTop = 0; const h = opened.querySelector('h2'); h.style.outline = 'none'; h.focus(); }
+function close() { if (!opened) return; if (opened.id === 'hello') return begin(false); opened.hidden = true; opened = null; if (back && back.isConnected) back.focus(); nextTip(true); }
+$$('.x,[data-close]').forEach(b => b.onclick = close);
+$$('.sheet').forEach(s => s.addEventListener('click', e => { if (e.target === s && s.id !== 'hello') close(); }));
+addEventListener('keydown', e => {
+  if (e.key === 'Escape') return $('#show').hidden ? close() : endShow();
+  if (e.key === 'Tab' && opened) { const f = Array.prototype.filter.call(opened.querySelectorAll('button,a[href],input,textarea'), x => x.offsetParent), a = f[0], z = f[f.length - 1];
+    if (e.shiftKey ? document.activeElement === a : document.activeElement === z) { e.preventDefault(); (e.shiftKey ? z : a).focus(); } }
+});
+
+/* ---------- 寫願望 ---------- */
+$('#kinds').innerHTML = KIND.map((k, i) => `<label><input type="radio" name="k" id="k${i}" value="${i}"${i ? '' : ' checked'}><span>${lampSvg(i)}${k.n}</span></label>`).join('');
+const WTIP = ['紅色「康」燈：祝全家少感冒、睡得飽。', '藍色「學」燈：想學會什麼？寫下來最有力量。', '黃色「願」燈：偷偷放在心裡的願望，也可以寫。', '橘色「家」燈：想和家人一起做什麼呢？', '粉紅「友」燈：寫給好朋友，或想認識的新朋友。', '紫色「福」燈：寫一句話，送給 302 全班。'];
+const draft = () => store.set('draft', { n: $('#fName').value, w: $('#fWish').value });
+const left = () => $('#left').textContent = `還可以寫 ${50 - $('#fWish').value.length} 個字`;
+{ const d = store.get('draft', {}); $('#fName').value = d.n || ''; $('#fWish').value = d.w || ''; left(); }
+$('#form').addEventListener('input', () => { left(); draft(); $('#err').hidden = true; });
+$('#kinds').addEventListener('change', e => $('#wTip').textContent = WTIP[e.target.value]);
+$('#goWrite').onclick = () => open('#write');
+$('#form').onsubmit = e => {
+  e.preventDefault();
+  const n = $('#fName').value.trim(), w = $('#fWish').value.trim().replace(/\s*\n\s*/g, ' ');
+  if (!n || !w) { const x = $('#err'); x.textContent = n ? '還沒寫願望喔，寫一句話就可以。' : '請先寫暱稱，大家才知道是誰的天燈。'; x.hidden = false; $(n ? '#fWish' : '#fName').focus(); return; }
+  const l = { id: Date.now().toString(36), n, w, k: +$('#form').elements.k.value, me: 1 };
+  lamps.push(l); keep(); $('#fWish').value = ''; draft(); left(); document.activeElement.blur(); close(); drawLamps(l.id); chime();
+  say('lamp', '飛起來了！願望正飛向 2027。');
+  setTimeout(() => { if (!opened && $('#show').hidden) openLamp(l); }, calm ? 600 : 3600);
+};
+
+/* ---------- 祝福卡 ---------- */
+const img = new Image(); img.src = 'skes.png';
+const FONT = 'Huninn,"PingFang TC","Microsoft JhengHei",sans-serif';
+function wrap(g, t, w) { const out = []; let s = ''; for (const c of Array.from(t)) { if (g.measureText(s + c).width > w && s) { if (/[，。！？、；：）」]/.test(c)) { out.push(s + c); s = ''; continue; } out.push(s); s = ''; } s += c; } if (s) out.push(s); return out; }
+function paint(l) {
+  const c = document.createElement('canvas'), g = c.getContext('2d'), k = KIND[l.k]; c.width = 1080; c.height = 1350;
+  let gr = g.createLinearGradient(0, 0, 0, 1350); [[0, '#102b57'], [.4, '#1f5088'], [.66, '#8d6a9c'], [.84, '#f0827a'], [1, '#ffb87f']].forEach(s => gr.addColorStop(s[0], s[1])); g.fillStyle = gr; g.fillRect(0, 0, 1080, 1350);
+  g.fillStyle = '#fff'; let r = 7; for (let i = 0; i < 90; i++) { r = r * 16807 % 2147483647; const x = r % 1080; r = r * 16807 % 2147483647; const y = r % 700; g.globalAlpha = .3 + (r % 7) / 10; g.beginPath(); g.arc(x, y, 1.5 + r % 3, 0, 7); g.fill(); } g.globalAlpha = 1;
+  gr = g.createRadialGradient(540, 600, 100, 540, 600, 620); gr.addColorStop(0, 'rgba(255,215,120,.6)'); gr.addColorStop(1, 'rgba(255,190,90,0)'); g.fillStyle = gr; g.fillRect(0, 0, 1080, 1350);
+  g.fillStyle = '#5d4a80'; g.beginPath(); g.moveTo(0, 1180); g.bezierCurveTo(300, 1090, 700, 1210, 1080, 1120); g.lineTo(1080, 1350); g.lineTo(0, 1350); g.fill();
+  g.fillStyle = '#14204d'; g.beginPath(); g.moveTo(0, 1270); g.quadraticCurveTo(540, 1200, 1080, 1270); g.lineTo(1080, 1350); g.lineTo(0, 1350); g.fill();
+  g.textAlign = 'center'; g.fillStyle = '#fff'; g.font = '64px ' + FONT; g.fillText('2027 新年快樂', 540, 108);
+  // 天燈
+  const body = new Path2D('M16 24C18 2 82 2 84 24c10 26 6 50-6 74H22C10 74 6 50 16 24z'), low = new Path2D('M22 98C16 84 13 72 13 60c18 16 56 16 74 0 0 12-3 24-9 38z'), fire = new Path2D('M42 98c-3 10 4 16 8 20 4-4 11-10 8-20z');
+  g.save(); g.translate(100, 100); g.scale(8.8, 8.8); g.lineJoin = 'round'; g.strokeStyle = '#14204d'; g.fillStyle = k.c; g.fill(body); g.fillStyle = k.h; g.fill(low); g.lineWidth = 1.4; g.stroke(body); g.fillStyle = '#ffd93d'; g.fill(fire); g.stroke(fire); g.restore();
+  // 文字紙
+  g.fillStyle = '#fff'; g.beginPath(); const X = 235, Y = 290, W = 610, H = 540, R = 46; g.moveTo(X + R, Y); g.arcTo(X + W, Y, X + W, Y + H, R); g.arcTo(X + W, Y + H, X, Y + H, R); g.arcTo(X, Y + H, X, Y, R); g.arcTo(X, Y, X + W, Y, R); g.fill();
+  g.fillStyle = '#b32819'; g.font = '40px ' + FONT; g.fillText(k.n, 540, 362);
+  g.fillStyle = '#14204d'; let z = 62, ls; do { g.font = z + 'px ' + FONT; ls = wrap(g, l.w, W - 80); z -= 4; } while (ls.length * (z + 4) * 1.42 > 340 && z > 34);
+  const lh = (z + 4) * 1.42, y0 = 562 - (ls.length - 1) * lh / 2 + 18; ls.forEach((t, i) => g.fillText(t, 540, y0 + i * lh));
+  g.fillStyle = '#4a5480'; g.font = '42px ' + FONT; g.fillText(l.n, 540, 798);
+  if (img.complete && img.naturalWidth) g.drawImage(img, 90, 960, 208, 361);
+  g.fillStyle = '#fff'; g.textAlign = 'left'; g.font = '38px ' + FONT; g.fillText('三年二班 願望天燈', 340, 1312);
+  return c;
+}
+const ready = l => Promise.race([Promise.all([document.fonts && document.fonts.load ? document.fonts.load('40px Huninn', l.n + l.w + '三年二班願望天燈新快樂2027' + KIND[l.k].n) : 0, img.complete ? 0 : new Promise(r => { img.onload = img.onerror = r; })]), new Promise(r => setTimeout(r, 2500))]).catch(() => 0);
+const CHEER = ['願望一定會實現！', '我們一起加油！', '祝全家平安健康！', '新年快樂！'];
+let cur = null, canvas = null;
+function openLamp(l) {
+  cur = l; const me = !!l.me, house = /^skes/.test(l.id);
+  $('#vT').textContent = me ? '我家的祝福卡' : l.n + '的天燈';
+  $('#vTip').textContent = me ? '傳到班級群組，大家點開連結，你家的天燈就會飛進他們的天空！' : house ? '這是我的願望。換你也放一盞吧！' : '挑一句祝福傳回 LINE，幫他們加油！';
+  $('#mine').hidden = !me; $('#cheers').hidden = me || house;
+  $('#card').alt = `${l.n}的願望：${l.w}`; $('#card').removeAttribute('src');
+  ready(l).then(() => { if (cur !== l) return; canvas = paint(l); $('#card').src = canvas.toDataURL('image/png'); });
+  if (me) $('#toLine').href = lineUrl(msg(l));
+  if (!me && !house) { const c = $('#cheers'); c.innerHTML = '<div class="two"></div><button id="gone" style="display:block;margin:14px auto 0;min-height:44px;text-decoration:underline;font-size:15px;color:#4a5480">從我家天空收起來</button>';
+    CHEER.forEach(t => { const a = document.createElement('a'); a.className = 'btn'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = t; a.href = lineUrl(`💖 給「${l.n}」：${t}\n也來放一盞 302 願望天燈 ${SITE}`); a.onclick = () => { l.ok = 1; keep(); chime(); }; c.firstChild.appendChild(a); });
+    $('#gone').onclick = () => remove(l); }
+  $('#drop').textContent = '收回這盞天燈'; $('#drop').dataset.sure = ''; open('#view');
+}
+const msg = l => `🏮「${l.n}」放了一盞願望天燈：\n${l.w}\n\n點開連結，天燈就會飛進你家的天空，也來放一盞吧！\n${linkOf(l)}`;
+const remove = l => { lamps = lamps.filter(x => x.id !== l.id); keep(); drawLamps(); close(); };
+$('#toLine').onclick = () => { cur.sent = 1; keep(); };
+$('#drop').onclick = e => { if (!e.target.dataset.sure) { e.target.dataset.sure = 1; e.target.textContent = '再點一次，確定收回'; } else remove(cur); };
+const flash = (b, t) => { const o = b.dataset.o || (b.dataset.o = b.textContent); b.textContent = t; clearTimeout(b.t); b.t = setTimeout(() => b.textContent = o, 2600); };
+$('#copy').onclick = e => { const b = e.target, t = msg(cur), ok = () => { flash(b, '複製好了'); cur.sent = 1; keep(); };
+  const old = () => { const a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;top:0;opacity:0'; opened.appendChild(a); a.select(); let y = false; try { y = document.execCommand('copy'); } catch (x) {} a.remove(); y ? ok() : flash(b, '這裡不能複製'); };
+  navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(t).then(ok, old) : old(); };
+$('#save').onclick = e => {
+  if (!canvas) return; const b = e.target, hold = () => { $('#vTip').textContent = '用手指長按下面的卡片，選「儲存圖片」就可以了。'; $('#view').firstElementChild.scrollTop = 0; flash(b, '請長按卡片'); };
+  if (self !== top || /Line\/|FBAN|FBAV/.test(navigator.userAgent)) return hold();
+  canvas.toBlob(bl => { let f = null; try { f = new File([bl], '302願望天燈.png', { type: 'image/png' }); } catch (x) {}
+    if (f && navigator.canShare && navigator.canShare({ files: [f] }) && /Mobi|Android|iPad/.test(navigator.userAgent)) return navigator.share({ files: [f] }).catch(x => { if (x.name !== 'AbortError') hold(); });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(bl); a.download = '302願望天燈.png'; document.body.appendChild(a); a.click(); a.remove(); flash(b, '已下載'); });
+};
+
+/* ---------- 天燈清單 ---------- */
+$('#goWall').onclick = () => { const u = $('#rows'); u.textContent = '';
+  all().forEach(l => { const li = document.createElement('li'), b = document.createElement('button'), d = document.createElement('span'), n = document.createElement('b'); n.textContent = (l.me ? '★ 我的願望，' : '') + l.n; d.appendChild(n); d.appendChild(document.createTextNode(l.w)); b.innerHTML = lampSvg(l.k); b.appendChild(d); b.onclick = () => openLamp(l); li.appendChild(b); u.appendChild(li); });
+  open('#wall'); };
+
+/* ---------- 流星 ---------- */
+const LUCK = ['新的一年，考試的題目剛好都會！', '三光開泰，好運連連來！', '2027 年，早餐都是你愛吃的。', '會有一位好朋友，陪你一起笑到肚子痛。', '找不到的東西，明天就會出現。', '運動會跑得比去年更快！', '全家人都少感冒，天天有精神。', '出門遇到的紅綠燈，常常是綠燈。', '你的努力，老師和爸媽都看見了。', '會讀到一本捨不得放下的好書。', '今年會學會一件很酷的新本領。', '抱一下身邊的家人，好運加倍！'];
+let met = null;
+function meteor() {
+  if (met || opened || !$('#show').hidden || document.hidden) return;
+  met = document.createElement('button'); met.id = 'meteor'; met.setAttribute('aria-label', '流星，點它抽好運籤');
+  met.innerHTML = '<svg viewBox="0 0 150 96" aria-hidden="true"><path d="M46 58L146 4 62 76z" fill="#fff" opacity=".55"/><path d="M52 62L132 20 60 72z" fill="#ffe88a"/><path d="M42 34l9 19 21 3-15 14 4 21-19-10-19 10 4-21L12 56l21-3z" fill="#ffd93d" stroke="#14204d" stroke-width="4" stroke-linejoin="round"/></svg>';
+  if (calm) { met.style.left = '50%'; met.style.top = '110px'; setTimeout(off, 6000); }
+  function off() { if (met) { met.remove(); met = null; } }
+  met.addEventListener('animationend', off); met.onclick = () => { off(); $('#luckTx').textContent = pick(LUCK); chime(); open('#luck'); };
+  $('#sky').appendChild(met); say('star', '流星來了，快點它！');
+}
+setInterval(meteor, 17000);
+
+/* ---------- 三光寶貝隨時帶路 ---------- */
+let tipI = -1, act = null, prop = '';
+function say(p, t, a, fn) {
+  if (p !== prop) { prop = p; $('#who').innerHTML = pal(p); }
+  const s = $('#say'); s.textContent = t; if (a) { const u = document.createElement('u'); u.textContent = a; s.appendChild(u); }
+  act = fn || null; s.classList.remove('pop'); void s.offsetWidth; s.classList.add('pop');
+}
+function tips() {
+  const now = Date.now(), ms = NEWYEAR - now, mine = lamps.filter(l => l.me), un = mine.filter(l => !l.sent)[0], other = lamps.filter(l => !l.me && !l.ok)[0], T = [];
+  const write = () => open('#write');
+  if (ms > 0 && ms < 6e5) T.push(['flag', `再 ${Math.ceil(ms / 6e4)} 分鐘就跨年了！打開聲音，留在這個畫面一起倒數。`]);
+  if (!mine.length) T.push(['lamp', '先放一盞你家的天燈吧，寫一句 2027 年的願望。', '現在就寫', write]);
+  if (un) T.push(['mail', '有 ★ 的就是你家的天燈，傳到班級群組給大家看！', '打開我的天燈', () => openLamp(un)]);
+  if (other) T.push(['heart', `「${other.n}」的天燈在天上，去幫他們加油吧！`, '送一句祝福', () => openLamp(other)]);
+  T.push(['star', '抬頭看！流星劃過時快點它，可以抽新年好運籤。']);
+  T.push(['mail', '在 LINE 群組點開別人的天燈連結，那盞天燈會飛進你家的天空。', '看所有天燈', () => $('#goWall').click()]);
+  T.push(ms > 0 ? ['flag', '想先看煙火長什麼樣子嗎？我們來彩排一次。', '開始彩排', fireBtn] : ['flag', '2027 新年快樂！想再看一次煙火嗎？', '放煙火', fireBtn]);
+  if (mine.length) T.push(['lamp', '家裡還有誰沒許願？再放一盞，讓天空更熱鬧。', '再放一盞', write]);
+  return T;
+}
+let lastTip = 0;
+function nextTip(reset) { const T = tips(); tipI = reset ? 0 : (tipI + 1) % T.length; lastTip = Date.now(); say.apply(null, T[tipI]); }
+$('#who').onclick = () => nextTip(); $('#say').onclick = () => act ? act() : nextTip();
+setInterval(() => { if (!opened && $('#show').hidden && Date.now() - lastTip > 9000) nextTip(); }, 1000);
+
+/* ---------- 聲音 ---------- */
+const bgm = $('#bgm'); let ac = null, on = false;
+function music(v) { on = v; if (v) { const p = bgm.play(); if (p) p.catch(() => { on = false; label(); }); } else bgm.pause(); label(); }
+const label = () => { $('#music').textContent = '音樂：' + (on ? '開' : '關'); $('#music').setAttribute('aria-pressed', on); };
+$('#music').onclick = () => { wake(); music(!on); };
+document.addEventListener('visibilitychange', () => { if (document.hidden) bgm.pause(); else if (on) { const p = bgm.play(); if (p) p.catch(() => {}); } });
+function wake() { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); } catch (e) {} if (navigator.wakeLock) navigator.wakeLock.request('screen').catch(() => {}); }
+function tone(f, t, d, v, type) { if (!ac || !on) return; const o = ac.createOscillator(), g = ac.createGain(), s = ac.currentTime + t; o.type = type || 'sine'; o.frequency.value = f; g.gain.setValueAtTime(0, s); g.gain.linearRampToValueAtTime(v, s + .01); g.gain.exponentialRampToValueAtTime(.0008, s + d); o.connect(g); g.connect(ac.destination); o.start(s); o.stop(s + d); }
+const chime = () => [587, 740, 880, 1175].forEach((f, i) => tone(f, i * .09, .7, .14));
+let nb = null;
+function boom() { if (!ac || !on) return; if (!nb) { nb = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = nb.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 5); }
+  const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = nb; f.type = 'lowpass'; f.frequency.value = 500 + Math.random() * 900; g.gain.value = .35; s.connect(f); f.connect(g); g.connect(ac.destination); s.start(); }
+
+/* ---------- 倒數與煙火 ---------- */
+const COL = ['#ffd93d', '#ff6b57', '#7fe3ff', '#ff9ec4', '#b9f27c', '#ffffff'];
+let done = Date.now() >= NEWYEAR, showing = '', raf = 0, lastN = -1, hold = 0;
+const pad = n => (n < 10 ? '0' : '') + n;
+const night = v => { $('#show').hidden = !v; document.body.classList.toggle('night', v); };
+function bigNum(n) { const e = $('#num'); night(true); $('#yay').hidden = true; e.hidden = false; e.textContent = n; e.classList.remove('hit'); void e.offsetWidth; e.classList.add('hit'); tone(n === 1 ? 880 : 587, 0, .35, .22, 'triangle'); }
+function tick() {
+  const ms = NEWYEAR - Date.now(), c = $('#count');
+  if (ms > 0) {
+    const s = Math.ceil(ms / 1000), d = Math.floor(s / 86400), h = Math.floor(s / 3600) % 24;
+    const k = `${d}|${h}|${Math.floor(s / 60) % 60}|${s % 60}`;
+    if (c.dataset.k !== k) { c.dataset.k = k; c.innerHTML = '離 2027 還有' + (d ? `<b>${d}</b>天` : '') + `<b>${pad(h)}</b>時<b>${pad(Math.floor(s / 60) % 60)}</b>分<b>${pad(s % 60)}</b>秒`; }
+    if (s <= 10 && s !== lastN) { if (showing) stopShow(); if (opened && opened.id !== 'hello') { opened.hidden = true; opened = null; } if (!opened) { lastN = s; bigNum(s); } }
+  } else if (!done) { done = true; if (opened && opened.id === 'hello') begin(false); fireworks(true); after(); }
+}
+function after() { $('#count').textContent = '2027 新年快樂！願望正在發光。'; $('#goFire').textContent = '再放煙火'; }
+if (done) after(); setInterval(tick, 200); tick();
+function fireBtn() { if (showing || !$('#show').hidden) return; wake(); if (done) return fireworks(true);
+  if (NEWYEAR - Date.now() < 25000) return say('flag', '馬上就要真的倒數了，一起準備！');
+  showing = 'pre'; [3, 2, 1].forEach((n, i) => setTimeout(() => showing === 'pre' && bigNum(n), i * 1000)); setTimeout(() => showing === 'pre' && fireworks(false), 3000); }
+$('#goFire').onclick = fireBtn;
+function stopShow() { showing = ''; cancelAnimationFrame(raf); clearTimeout(hold); night(false); }
+function endShow() { stopShow(); nextTip(true); }
+$('#endShow').onclick = endShow;
+function fireworks(real) {
+  cancelAnimationFrame(raf); showing = 'fire'; night(true); $('#num').hidden = true; $('#yay').hidden = false;
+  $('#yayTx').textContent = real ? '2027 新年快樂！三光寶貝祝 302 每個家庭平安喜樂。' : '彩排成功！今晚 12 點，記得回來一起倒數。';
+  if (!real) hold = setTimeout(endShow, 13000);
+  const cv = $('#cv'), g = cv.getContext('2d'), dpr = Math.min(2, devicePixelRatio || 1), W = innerWidth, H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  // 用文字取樣，讓煙火排成 2027
+  const o = document.createElement('canvas'), q = o.getContext('2d'), tw = Math.min(W * .9, 620); o.width = tw; o.height = tw * .45; q.font = `900 ${tw * .4}px Arial,sans-serif`; q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillText('2027', tw / 2, tw * .23);
+  const px = q.getImageData(0, 0, o.width, o.height).data, st = Math.max(5, Math.round(tw / 78)), pts = []; for (let y = 0; y < o.height; y += st) for (let x = 0; x < o.width; x += st) if (px[(y * o.width + x) * 4 + 3] > 128) pts.push([(W - tw) / 2 + x, H * .14 + y]);
+  if (calm) { pts.forEach((p, i) => { g.fillStyle = COL[i % 3]; g.beginPath(); g.arc(p[0], p[1], 2.4, 0, 7); g.fill(); }); return; }
+  let P = [], R = [], t0 = performance.now(), last = t0, next = 0, word = 700;
+  const burst = (x, y, big) => { const c = pick(COL), c2 = pick(COL), n = big ? 90 : 60, sp = (big ? 330 : 240) * Math.min(1.2, W / 500 + .4); for (let i = 0; i < n; i++) { const a = i / n * 6.283, v = sp * (i % 3 ? 1 : .55) * (.9 + Math.random() * .2); P.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, l: 1.5 + Math.random() * .5, a: 0, c: i % 3 ? c : c2 }); } boom(); };
+  const frame = now => {
+    const dt = Math.min(.04, (now - last) / 1000), T = now - t0; last = now;
+    g.globalCompositeOperation = 'destination-out'; g.fillStyle = 'rgba(0,0,0,.2)'; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'lighter';
+    if (T > next) { R.push({ x: W * (.12 + Math.random() * .76), y: H, to: H * (.1 + Math.random() * .38), c: pick(COL) }); next = T + (T > 60000 ? 1700 : 480 + Math.random() * 500); }
+    if (T > word) { word = T + 7000; boom(); pts.forEach((p, i) => P.push({ x: W / 2, y: H * .24, tx: p[0], ty: p[1], vx: 0, vy: 0, l: 4.6 + Math.random() * .5, a: 0, c: COL[i % 3] })); }
+    R = R.filter(r => { r.y -= H * .95 * dt; g.fillStyle = r.c; g.fillRect(r.x - 1.5, r.y, 3, 12); if (r.y < r.to) { burst(r.x, r.y, Math.random() > .5); return false; } return true; });
+    P = P.filter(p => { p.a += dt; if (p.a > p.l) return false; if (p.tx != null && p.a < 3.4) { const k = 1 - Math.pow(.0025, dt); p.x += (p.tx - p.x) * k; p.y += (p.ty - p.y) * k; } else { p.vx *= 1 - 1.5 * dt; p.vy = p.vy * (1 - 1.5 * dt) + 110 * dt; p.x += p.vx * dt; p.y += p.vy * dt; } g.globalAlpha = Math.max(0, 1 - Math.pow(p.a / p.l, 3)); g.fillStyle = p.c; g.globalCompositeOperation = p.tx != null ? 'source-over' : 'lighter'; const s = p.tx != null ? 3.4 : 2.6; g.fillRect(p.x - s / 2, p.y - s / 2, s, s); return true; });
+    g.globalAlpha = 1; raf = requestAnimationFrame(frame);
+  };
+  raf = requestAnimationFrame(frame);
+}
+
+/* ---------- 開場 ---------- */
+let coming = null;
+function readHash() { const m = /^#w([\w-]+)$/.exec(location.hash); if (!m) return null; const l = unpack(m[1]); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} return l; }
+function arrive(l) { const had = lamps.filter(x => x.id === l.id)[0]; if (!had) { lamps.push(l); keep(); } drawLamps(l.id); chime(); say('heart', `「${l.n}」的天燈飛來了！`); setTimeout(() => { if (!opened && $('#show').hidden) openLamp(had || l); }, calm ? 600 : 3600); }
+coming = readHash();
+if (coming) { $('#hT').textContent = '有一盞天燈飛來了！'; $('#hTx').textContent = `是「${coming.n}」放的天燈。我是三光寶貝，快讓它飛進你家的天空，再放一盞自己的吧。`; $('#start').textContent = '迎接天燈，播放音樂'; }
+else if (done) $('#hHi').textContent = '新年快樂！', $('#hTx').textContent = '我是三光寶貝。2027 新年快樂！來放一盞天燈，許下新年願望吧。';
+addEventListener('hashchange', () => { const l = readHash(); if (l) { if (opened) { if (opened.id === 'hello') begin(false); else close(); } arrive(l); } });
+function begin(m) { if (opened) opened.hidden = true; opened = null; wake(); if (m) music(true); nextTip(true); if (coming) { const l = coming; coming = null; arrive(l); } setTimeout(meteor, 9000); }
+$('#start').onclick = () => begin(true); $('#quiet').onclick = () => begin(false);
+let rz = 0; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => drawLamps(), 200); });
+drawLamps(); say('lamp', '我是三光寶貝，歡迎來放天燈！');
+}
+</script>
+</body>
+</html>
